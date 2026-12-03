@@ -382,13 +382,20 @@ a{ color:inherit; }
   overflow-y:hidden;
   padding:8px 0 26px;
   scroll-snap-type:x proximity;
+  /* Keep snapped cards off the screen edge (matches .roster's side padding) */
+  scroll-padding-inline:5vw;
+  /* Hide the scrollbar; still scrollable by touch, trackpad, wheel and arrow keys */
+  scrollbar-width:none;
+  -ms-overflow-style:none;
 }
+.roster-scroll::-webkit-scrollbar{ display:none; }
 .roster{
   display:flex;
   gap:20px;
   list-style:none;
   margin:0;
-  padding-inline:max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)));
+  width:max-content; /* so the trailing padding is kept at the far end */
+  padding-inline:5vw;
 }
 .roster-item{
   flex:0 0 268px;
